@@ -27,7 +27,7 @@ class main_info
 			'modes'		=> [
 				'settings'	=> [
 					'title'	=> 'UCP_POSTREACT_TITLE',
-					'auth'	=> '',
+					'auth'	=> 'ext_sebo/postreact',
 					'cat'	=> ['UCP_PREFS'],
 				],
 			],

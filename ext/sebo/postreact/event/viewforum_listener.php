@@ -34,6 +34,7 @@ class viewforum_listener implements EventSubscriberInterface
 	/** @var reaction_count_cache */
 	protected $reaction_count_cache;
 	protected $page_preloaded = false;
+	protected $language;
 
 	public static function getSubscribedEvents()
 	{
@@ -47,12 +48,26 @@ class viewforum_listener implements EventSubscriberInterface
 	public function __construct(
 		\phpbb\auth\auth $auth,
 		icon_manager $icon_manager,
-		reaction_count_cache $reaction_count_cache
+		reaction_count_cache $reaction_count_cache,
+		\phpbb\language\language $language
 	)
 	{
 		$this->auth = $auth;
 		$this->icon_manager = $icon_manager;
 		$this->reaction_count_cache = $reaction_count_cache;
+		$this->language = $language;
+	}
+
+	/**
+	 * Return the translated label for a language key, or the raw
+	 * administrator-defined label when it is not a language key.
+	 *
+	 * @param string $label Stored icon_alt value
+	 * @return string
+	 */
+	protected function get_icon_label($label)
+	{
+		return $this->language->is_set($label) ? $this->language->lang($label) : $label;
 	}
 
 	/**
@@ -86,7 +101,6 @@ class viewforum_listener implements EventSubscriberInterface
 
 	public function viewforum_edit($event)
 	{
-		$topicrow = $event['topicrow'];
 		$row = $event['row'];
 		$topic_id = (int) $row['topic_id'];
 
@@ -102,7 +116,7 @@ class viewforum_listener implements EventSubscriberInterface
 			{
 				$icons_with_counts[] = [
 					'icon_url' => $icon['icon_url'],
-					'icon_alt' => $icon['icon_alt'],
+					'icon_alt' => $this->get_icon_label($icon['icon_alt']),
 					'icon_id' => $icon_id,
 					'count' => $icon_counts[$icon_id]
 				];

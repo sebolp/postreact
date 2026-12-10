@@ -232,6 +232,10 @@ class notification_helper
 		{
 			$this->notification_manager->delete_notifications(self::NOTIFICATION_TYPE, $chunk);
 		}
+
+		$sql = 'DELETE FROM ' . $this->table_prefix . 'sebo_postreact_table
+			WHERE ' . $this->db->sql_in_set('post_id', $post_ids);
+		$this->db->sql_query($sql);
 	}
 
 	/**

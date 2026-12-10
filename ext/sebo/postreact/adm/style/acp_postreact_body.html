@@ -157,7 +157,7 @@
 			{% for icon in ICONS %}
 				<tr>
 					<td style="text-align: center;">
-						<img src="../{{ icon.icon_url }}?v={{ 'now'|date('U') }}" title="{{ icon.icon_alt }}" alt="{{ icon.icon_alt }}" style="max-width: 32px; max-height: 32px;" onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIGZpbGw9IiNmMmYyZjIiIHJ4PSI0Ii8+PHBhdGggZD0iTTEwIDEwTDIyIDIyTTIyIDEwTDEwIDIyIiBzdHJva2U9IiNiYzJhMDAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+';">
+						<img src="../{{ icon.icon_url }}?v={{ 'now'|date('U') }}" title="{{ lang(icon.icon_alt) }}" alt="{{ lang(icon.icon_alt) }}" style="max-width: 32px; max-height: 32px;" onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIGZpbGw9IiNmMmYyZjIiIHJ4PSI0Ii8+PHBhdGggZD0iTTEwIDEwTDIyIDIyTTIyIDEwTDEwIDIyIiBzdHJva2U9IiNiYzJhMDAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+';">
 					</td>
 
 					<td>
@@ -166,7 +166,8 @@
 					</td>
 
 					<td>
-						<input class="inputbox pr-input-text" type="text" id="icon_alt_{{ icon.icon_id }}" name="icon_alt_{{ icon.icon_id }}" value="{{ icon.icon_alt }}">
+						<input class="inputbox pr-input-text" type="text" id="icon_alt_{{ icon.icon_id }}" name="icon_alt_{{ icon.icon_id }}" value="{{ lang(icon.icon_alt) }}">
+						<input type="hidden" name="icon_alt_key_{{ icon.icon_id }}" value="{{ icon.icon_alt }}">
 					</td>
 
 					<td class="actions" style="text-align: center; white-space: nowrap;">

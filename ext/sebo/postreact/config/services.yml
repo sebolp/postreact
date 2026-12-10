@@ -97,6 +97,7 @@ services:
             - '@auth'
             - '@sebo.postreact.service.icon_manager'
             - '@sebo.postreact.service.reaction_count_cache'
+            - '@language'
         tags:
             - { name: event.listener }
 
@@ -127,6 +128,7 @@ services:
             - '@auth'
             - '%core.root_path%'
             - '%core.php_ext%'
+            - '@language'
         tags:
             - { name: event.listener }
 

@@ -176,9 +176,6 @@ class install_data_2_3 extends \phpbb\db\migration\container_aware_migration
 
 			// Start recursive copy
 			$this->copy_recursive($this->source_dir, $this->dest_dir);
-
-			// Delete the source directory and all its content after copying
-			$this->filesystem->remove($this->source_dir);
 		}
 		catch (\phpbb\filesystem\exception\filesystem_exception $e)
 		{

@@ -1,4 +1,4 @@
-Tárgy: Új reakció a hozzászólásodra: {POST_SUBJECT}
+Subject: Új reakció a hozzászólásodra: {POST_SUBJECT}
 
 Szia, {USERNAME}!
 

@@ -58,6 +58,18 @@ class react_controller
 		$this->auth = $auth;
 	}
 
+	/**
+	 * Return the translated label for a language key, or the raw
+	 * administrator-defined label when it is not a language key.
+	 *
+	 * @param string $label Stored icon_alt value
+	 * @return string
+	 */
+	protected function get_icon_label($label)
+	{
+		return $this->language->is_set($label) ? $this->language->lang($label) : $label;
+	}
+
 	private function check_existing_reaction($user_id, $post_id)
 	{
 		$sql_array = [
@@ -137,7 +149,6 @@ class react_controller
 
 		$time = time();
 		$data = [
-			'postreact_id'	=> null,
 			'topic_id'		=> (int) $topic_id,
 			'post_id'		=> (int) $post_id,
 			'user_id'		=> (int) $user_id,
@@ -175,7 +186,7 @@ class react_controller
 				'icon_url'			=> $icon_data['icon_url'],
 				'icon_width'		=> $icon_data['icon_width'],
 				'icon_height'		=> $icon_data['icon_height'],
-				'icon_alt'			=> $icon_data['icon_alt'],
+				'icon_alt'	=> $this->get_icon_label($icon_data['icon_alt']),
 				'reaction_data'		=> $reaction_data,
 				'reacted_language'	=> $this->language->lang('ALREADY_REACTED'),
 				'user_data'			=> [
@@ -257,7 +268,7 @@ class react_controller
 	{
 		if (!$this->request->is_ajax())
 		{
-			throw new \phpbb\exception\http_exception(403, 'NO_DIRECT_ACCESS');
+			throw new \phpbb\exception\http_exception(403, 'NO_AUTH_OPERATION');
 		}
 
 		/* Token check */

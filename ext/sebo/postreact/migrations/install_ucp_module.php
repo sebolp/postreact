@@ -25,7 +25,7 @@ class install_ucp_module extends \phpbb\db\migration\migration
 					'module_basename'	=> '\sebo\postreact\ucp\main_module',
 					'module_langname'	=> 'UCP_POSTREACT_TITLE',
 					'module_mode'		=> 'settings',
-					'module_auth'		=> '',
+					'module_auth'		=> 'ext_sebo/postreact',
 			]]],
 		];
 	}
@@ -37,7 +37,7 @@ class install_ucp_module extends \phpbb\db\migration\migration
 					'module_basename'	=> '\sebo\postreact\ucp\main_module',
 					'module_langname'	=> 'UCP_POSTREACT_TITLE',
 					'module_mode'		=> 'settings',
-					'module_auth'		=> '',
+					'module_auth'		=> 'ext_sebo/postreact',
 			]]],
 		];
 	}

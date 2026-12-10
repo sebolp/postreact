@@ -120,6 +120,25 @@ class acp_controller
 		return is_dir($path);
 	}
 	/**
+	 * Keep the stored language key when the submitted label still matches
+	 * its translation, so untouched default labels remain translatable.
+	 * Any other value is treated as an administrator-customized label.
+	 *
+	 * @param string $submitted Label submitted from the form
+	 * @param string $stored    Value currently stored in the database
+	 * @return string
+	 */
+	protected function resolve_icon_alt($submitted, $stored)
+	{
+		if ($stored !== '' && $this->language->is_set($stored)
+			&& $submitted === utf8_htmlspecialchars($this->language->lang($stored)))
+		{
+			return $stored;
+		}
+
+		return $submitted;
+	}
+	/**
 	 * Display the options a user can configure for this extension.
 	 *
 	 * @return void
@@ -380,7 +399,10 @@ class acp_controller
 					// grab variables
 					$update_data[$icon_id] = [
 						'url' => $this->request->variable('icon_url_' . (int) $icon_id, ''),
-						'icon_alt' => $this->request->variable('icon_alt_' . (int) $icon_id, '', true),
+						'icon_alt' => $this->resolve_icon_alt(
+							$this->request->variable('icon_alt_' . (int) $icon_id, '', true),
+							$this->request->variable('icon_alt_key_' . (int) $icon_id, '', true)
+						),
 						'icon_width' => $this->request->variable('icon_width_' . (int) $icon_id, ''),
 						'icon_height' => $this->request->variable('icon_height_' . (int) $icon_id, ''),
 						'status' => $this->request->variable('status_' . (int) $icon_id, '') === 'on' ? 1 : 0,
@@ -399,7 +421,7 @@ class acp_controller
 					$emoji_safe = mb_encode_numericentity($data['icon_emoji'], [0x80, 0x10FFFF, 0, 0xFFFFFF], 'UTF-8');
 					$sql_array = [
 						'icon_url'    => $this->url_reactions_path . $data['url'],
-						'icon_alt'    => $data['icon_alt'],
+						'icon_alt'    => utf8_encode_ucr($data['icon_alt']),
 						'icon_width'  => (int) $data['icon_width'],
 						'icon_height' => (int) $data['icon_height'],
 						'status'      => (int) $data['status'],

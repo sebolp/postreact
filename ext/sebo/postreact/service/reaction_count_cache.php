@@ -121,7 +121,7 @@ class reaction_count_cache
 			$sql_array = [
 				'SELECT' => 'post_id',
 				'FROM'   => [$this->table_prefix . 'posts' => ''],
-				'WHERE'  => $this->db->sql_in_set('post_id', array_keys($post_ids)),
+				'WHERE'  => $this->db->sql_in_set('post_id', array_keys($post_ids)) . ' AND post_visibility = ' . ITEM_APPROVED,
 			];
 			$sql = $this->db->sql_build_query('SELECT', $sql_array);
 			$result = $this->db->sql_query($sql);

@@ -20,7 +20,10 @@ class postreact_notification extends \phpbb\notification\type\base
 	protected $config;
 	/** @var \phpbb\db\driver\driver_interface */
 	protected $db;
+	/** @var string */
 	protected $table_prefix;
+	/** @var \phpbb\path_helper */
+	protected $path_helper;
 
 	// === Edit: do not consent notification group
 	public $groupByItem = false;
@@ -224,8 +227,8 @@ class postreact_notification extends \phpbb\notification\type\base
 
 		return [
 			'AUTHOR_NAME'           => $username,
-			'POST_SUBJECT'          => $post_title,
-			'TOPIC_TITLE'           => $post_title,
+			'POST_SUBJECT'          => htmlspecialchars_decode($post_title, ENT_COMPAT),
+			'TOPIC_TITLE'           => htmlspecialchars_decode($post_title, ENT_COMPAT),
 			'U_TOPIC'               => $url,
 			'U_NEW_POST'            => $url,
 			'U_STOP_WATCHING_TOPIC' => $url,

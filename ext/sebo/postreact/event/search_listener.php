@@ -26,15 +26,19 @@ class search_listener implements EventSubscriberInterface
 	protected $language;
 	/** @var \phpbb\db\driver\driver_interface */
 	protected $db;
+	/** @var \phpbb\user */
 	protected $user;
 	/** @var \phpbb\request\request */
 	protected $request;
 	/** @var \phpbb\template\template */
 	protected $template;
+	/** @var string */
 	protected $table_prefix;
 	/** @var \phpbb\auth\auth */
 	protected $auth;
+	/** @var string */
 	protected $php_ext;
+	/** @var string */
 	protected $phpbb_root_path;
 	/** @var icon_manager */
 	protected $icon_manager;
@@ -50,6 +54,7 @@ class search_listener implements EventSubscriberInterface
 			'core.search_backend_search_after' => 'search_user_reactions',
 			'core.search_modify_rowset'        => 'preload_search_reactions',
 			'core.search_modify_tpl_ary'       => 'search_edit',
+			'core.search_modify_url_parameters'   => 'keep_url_parameters',
 		];
 	}
 
@@ -120,8 +125,8 @@ class search_listener implements EventSubscriberInterface
 					'ON'    => 'pr.post_id = p.post_id',
 				],
 			],
-			'WHERE'     => 'p.post_id IS NOT NULL',
-			'ORDER_BY'  => 'p.post_time DESC',
+			'WHERE'     => 'p.post_id IS NOT NULL AND p.post_visibility = ' . ITEM_APPROVED,
+			'ORDER_BY'  => 'p.post_time DESC, p.post_id DESC',
 		];
 
 		if ($mode === 'received')
@@ -167,8 +172,13 @@ class search_listener implements EventSubscriberInterface
 		$id_ary = array_values(array_unique($id_ary));
 		if (!empty($id_ary))
 		{
+			// core resets $start for a search_id it does not know, so read it from the request
+			$start = max(0, $this->request->variable('start', 0));
+			$start = ($start >= count($id_ary)) ? 0 : $start;
+
 			$event['total_match_count'] = count($id_ary);
-			$event['id_ary'] = array_slice($id_ary, (int) $event['start'], (int) $event['per_page']);
+			$event['id_ary'] = array_slice($id_ary, $start, (int) $event['per_page']);
+			$event['start'] = $start;
 			$event['show_results'] = 'posts';
 		}
 	}
@@ -383,5 +393,24 @@ class search_listener implements EventSubscriberInterface
 			'PERM_W'				=> $this->auth->acl_get('u_new_sebo_postreact'),
 			'PERM_R'				=> $this->auth->acl_get('u_new_sebo_postreact_view'),
 		]);
+	}
+
+	/**
+	 * Keep the custom search parameters in the pagination and sort links.
+	 * Core does not know the "sebo_user_reactions" search id, so without
+	 * this the links drop search_id, u, icon_id and mode, and page 2
+	 * falls back to the empty search form.
+	 *
+	 * @param \phpbb\event\data $event The event object
+	 */
+	public function keep_url_parameters($event)
+	{
+		if ($this->request->variable('search_id', '') !== 'sebo_user_reactions')
+		{
+			return;
+		}
+
+		$mode = ($this->request->variable('mode', 'sent') === 'received') ? 'received' : 'sent';
+		$event['u_search'] .= '&amp;search_id=sebo_user_reactions&amp;u=' . $this->request->variable('u', 0) . '&amp;icon_id=' . $this->request->variable('icon_id', 0) . '&amp;mode=' . $mode;
 	}
 }

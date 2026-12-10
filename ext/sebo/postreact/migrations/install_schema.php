@@ -67,7 +67,7 @@ class install_schema extends \phpbb\db\migration\migration
 
 			if ($total_rows === 0)
 			{
-				$this->db->sql_query('DROP TABLE ' . $this->table_prefix . 'sebo_postreact_table');
+				$this->db_tools->sql_table_drop($this->table_prefix . 'sebo_postreact_table');
 			}
 		}
 
@@ -85,7 +85,7 @@ class install_schema extends \phpbb\db\migration\migration
 
 			if ($total_rows === 0)
 			{
-				$this->db->sql_query('DROP TABLE ' . $this->table_prefix . 'sebo_postreact_icon');
+				$this->db_tools->sql_table_drop($this->table_prefix . 'sebo_postreact_icon');
 			}
 		}
 

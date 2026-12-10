@@ -23,9 +23,9 @@ class widen_emoji_column_2_6_2 extends \phpbb\db\migration\migration
 		return [
 			'change_columns' => [
 				$this->table_prefix . 'sebo_postreact_icon' => [
-					'icon_emoji' => ['VCHAR_UNI', 255],
-					'icon_url'   => ['VCHAR_UNI', 200],
-					'icon_alt'   => ['VCHAR_UNI', 100],
+					'icon_emoji' => ['VCHAR_UNI', ''],
+					'icon_url'   => ['VCHAR_UNI', ''],
+					'icon_alt'   => ['VCHAR_UNI', ''],
 				],
 			],
 		];
@@ -36,9 +36,9 @@ class widen_emoji_column_2_6_2 extends \phpbb\db\migration\migration
 		return [
 			'change_columns' => [
 				$this->table_prefix . 'sebo_postreact_icon' => [
-					'icon_emoji' => ['VCHAR', 50],
-					'icon_url'   => ['VCHAR', 200],
-					'icon_alt'   => ['VCHAR', 100],
+					'icon_emoji' => ['VCHAR', ''],
+					'icon_url'   => ['VCHAR', ''],
+					'icon_alt'   => ['VCHAR', ''],
 				],
 			],
 		];

@@ -21,6 +21,7 @@ class profile_listener implements EventSubscriberInterface
 {
 	/** @var \phpbb\db\driver\driver_interface */
 	protected $db;
+	/** @var string */
 	protected $table_prefix;
 	/** @var \phpbb\template\template */
 	protected $template;
@@ -30,6 +31,8 @@ class profile_listener implements EventSubscriberInterface
 	protected $phpbb_root_path;
 	/** @var string */
 	protected $php_ext;
+	/** @var \phpbb\language\language */
+	protected $language;
 
 	/**
 	 * Data collected in edit_view_profile(), consumed in assign_edit_view_profile().
@@ -53,7 +56,8 @@ class profile_listener implements EventSubscriberInterface
 		\phpbb\template\template $template,
 		\phpbb\auth\auth $auth,
 		$phpbb_root_path,
-		$php_ext
+		$php_ext,
+		\phpbb\language\language $language
 	)
 	{
 		$this->db = $db;
@@ -62,6 +66,19 @@ class profile_listener implements EventSubscriberInterface
 		$this->auth = $auth;
 		$this->phpbb_root_path = $phpbb_root_path;
 		$this->php_ext = $php_ext;
+		$this->language = $language;
+	}
+
+	/**
+	 * Return the translated label for a language key, or the raw
+	 * administrator-defined label when it is not a language key.
+	 *
+	 * @param string $label Stored icon_alt value
+	 * @return string
+	 */
+	protected function get_icon_label($label)
+	{
+		return $this->language->is_set($label) ? $this->language->lang($label) : $label;
 	}
 
 	/**
@@ -83,11 +100,13 @@ class profile_listener implements EventSubscriberInterface
 		$this->profile_data['user_id'] = $user_id;
 		// *
 		// Reactions sent
+		$readable = array_keys($this->auth->acl_getf('f_read', true));
+		$sql_visible = ' AND p.post_visibility = ' . ITEM_APPROVED . ' AND ' . $this->db->sql_in_set('p.forum_id', $readable, false, true);
 		$sql_array = [
-			'SELECT' => 'icon_id, COUNT(*) AS icon_count',
-			'FROM'   => [$this->table_prefix . 'sebo_postreact_table' => ''],
-			'WHERE'  => 'user_id = ' . (int) $user_id,
-			'GROUP_BY' => 'icon_id',
+			'SELECT' => 'pr.icon_id, COUNT(*) AS icon_count',
+			'FROM'   => [$this->table_prefix . 'sebo_postreact_table' => 'pr', $this->table_prefix . 'posts' => 'p'],
+			'WHERE'  => 'pr.post_id = p.post_id AND pr.user_id = ' . (int) $user_id . $sql_visible,
+			'GROUP_BY' => 'pr.icon_id',
 		];
 		$sql = $this->db->sql_build_query('SELECT', $sql_array);
 		$result = $this->db->sql_query($sql);
@@ -102,7 +121,7 @@ class profile_listener implements EventSubscriberInterface
 		$icons = [];
 		if (!empty($icon_ids))
 		{
-			// Query for active icons (status = 1)
+						// Query for active icons (status = 1)
 			$sql_array = [
 				'SELECT'   => 'icon_id, icon_url, icon_width, icon_height, icon_alt',
 				'FROM'     => [$this->table_prefix . 'sebo_postreact_icon' => ''],
@@ -121,7 +140,7 @@ class profile_listener implements EventSubscriberInterface
 						'ICON_URL'	=> $row['icon_url'],
 						'ICON_WIDTH'  => $row['icon_width'],
 						'ICON_HEIGHT' => $row['icon_height'],
-						'ICON_ALT'	=> $row['icon_alt'],
+						'ICON_ALT'	=> $this->get_icon_label($row['icon_alt']),
 						'USER_ID'     => $this->profile_data['user_id'],
 					];
 				}
@@ -141,7 +160,7 @@ class profile_listener implements EventSubscriberInterface
 					'ON'   => 'pr.post_id = p.post_id',
 				],
 			],
-			'WHERE'    => 'p.poster_id = ' . (int) $user_id,
+			'WHERE'    => 'p.poster_id = ' . (int) $user_id . $sql_visible,
 			'GROUP_BY' => 'pr.icon_id',
 		];
 		$sql = $this->db->sql_build_query('SELECT', $sql_array);
@@ -177,7 +196,7 @@ class profile_listener implements EventSubscriberInterface
 						'ICON_URL'	=> $row['icon_url'],
 						'ICON_WIDTH'  => $row['icon_width'],
 						'ICON_HEIGHT' => $row['icon_height'],
-						'ICON_ALT'	=> $row['icon_alt'],
+						'ICON_ALT'	=> $this->get_icon_label($row['icon_alt']),
 						'USER_ID'     => $this->profile_data['user_id'],
 					];
 				}

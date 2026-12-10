@@ -207,7 +207,6 @@ class viewtopic_listener implements EventSubscriberInterface
 
 	public function assign_to_template($event)
 	{
-		$postrow = $event['postrow'];
 		$row = $event['row'];
 		$my_pid = (int) $row['post_id'];
 		$my_tid = (int) $row['topic_id'];
