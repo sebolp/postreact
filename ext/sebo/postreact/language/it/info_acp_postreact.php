@@ -70,7 +70,7 @@ $lang = array_merge($lang, [
 	'SAVING_REQUIRED'		=> 'Ricorda di inviare il form per salvare le impostazioni',
 	/* >2.3 */
 	'ICON_EMOJI'			=> 'Emoji',
-	'HOW_TO'				=> '<strong>Per installare una nuova reazione (anche animata!):</strong><br>&#8226; Cliccare sul pulsante "Aggiungi PostReaction"<br>&#8226; aggiungere il file alla cartella <code class="inline">%s</code><br>&#8226; Inserire il nome del file comprensivo della sua estensione: esempio <code class="inline">icona.png</code> o delle sottocartelle esempio <code class="inline">cartella/icona.png</code><br>&#8226; aggiungi una emoji per notifiche web-push e pagine di ricerca (facoltativo)<br>&#8226; Abilitare l\'icona',
+	'HOW_TO'				=> '<strong>Per installare una nuova reazione (anche animata!):</strong><br>&#8226; Cliccare sul pulsante "Aggiungi PostReaction"<br>',
 	'FREE_EM_EX'            => '<strong>Collezione di emoji gratuite di esempio:</strong> (link esterno)',
 	'PR_PURGE_REACTION_FOLDER'    => 'Elimina i file delle reazioni',
 	'PR_PURGE_REACTION_FOLDER_EXPLAIN' => 'Elimina tutti i file delle immagini delle reazioni dalla cartella del server. Questa operazione non eliminerà le voci del database, quindi usala dopo aver svuotato il database, prima di disinstallare questa estensione. Questa azione non può essere annullata!',
@@ -88,4 +88,13 @@ $lang = array_merge($lang, [
 	/* >2.5.1 */
 	'PR_PURGE_CONFIRM_OPERATION' => 'Sicuro? Questa azione non puo essere cancellata!',
 	'PR_IF_NOT_PURGE_BEFORE' => 'Se non utilizzi il modulo di pulizia dell\'estensione, i dati non verranno cancellati dal database.',
+	/* >2.6.4 */
+	'PR_UPLOAD_IMAGE'		=> 'Upload dell’immagine',
+	'PR_UPLOAD_LOADING'		=> 'Caricamento in corso…',
+	'PR_UPLOAD_DONE'		=> 'Immagine caricata con successo.',
+	'PR_UPLOAD_FAILED'		=> 'Caricamento non riuscito.',
+	'HOW_TO_UPLOAD_MANUAL'	=> '&#8226; aggiungere il file alla cartella <code class="inline">%s</code><br>&#8226; Inserire il nome del file comprensivo della sua estensione: esempio <code class="inline">icona.png</code> o delle sottocartelle esempio <code class="inline">cartella/icona.png</code><br>&#8226; aggiungi una emoji per notifiche web-push e pagine di ricerca (facoltativo)<br>&#8226; abilita l\'icona<br>&#8226; salva le impostazioni',
+	'HOW_TO_UPLOAD_AUTO'	=> '&#8226; clicca sull\'immagine di default appena creata in fondo alla lista (nome file, percorso e dimensioni vengono compilati in automatico<br>&#8226; correggi <b>solo</b> le dimensioni con quelle desiderate (<u>non modificare il nome / percorso</u>)<br>&#8226; aggiungi una descrizione / testo alternativo a piacere<br>&#8226; aggiungi una emoji per notifiche web-push e pagine di ricerca (facoltativo)<br>&#8226; abilita l\'icona<br>&#8226; salva le impostazioni',
+	'HOW_TO_UPLOAD_AUTO_LABEL'	=> 'Caricamento automatico',
+	'HOW_TO_UPLOAD_MANUAL_LABEL'	=> 'Caricamento manuale',
 ]);

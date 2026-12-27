@@ -24,7 +24,7 @@ class install_data extends \phpbb\db\migration\migration
 			['permission.add', ['u_new_sebo_postreact_view']],
 			// Set our new permissions
 			['permission.permission_set', ['ROLE_USER_FULL', 'u_new_sebo_postreact']],
-			['permission.permission_set', ['ROLE_USER_STANDARD', 'u_new_sebo_postreact']],
+			['if', [['permission.role_exists', ['ROLE_USER_STANDARD']], ['permission.permission_set', ['ROLE_USER_STANDARD', 'u_new_sebo_postreact']]]],
 			['permission.permission_set', ['REGISTERED', 'u_new_sebo_postreact', 'group', 1]],
 			['permission.permission_set', ['ADMINISTRATORS', 'u_new_sebo_postreact', 'group', 1]],
 			['permission.permission_set', ['GLOBAL_MODERATORS', 'u_new_sebo_postreact', 'group', 1]],

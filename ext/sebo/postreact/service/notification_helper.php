@@ -275,4 +275,38 @@ class notification_helper
 			)";
 		$this->db->sql_query($sql);
 	}
+
+	/**
+	 * Delete every notification related to the given users.
+	 *
+	 * @param array $user_ids
+	 */
+	public function delete_for_users(array $user_ids)
+	{
+		$user_ids = array_map('intval', $user_ids);
+		if (empty($user_ids))
+		{
+			return;
+		}
+
+		$item_ids = [];
+		$sql = 'SELECT postreact_id
+			FROM ' . $this->table_prefix . 'sebo_postreact_table
+			WHERE ' . $this->db->sql_in_set('user_id', $user_ids);
+		$result = $this->db->sql_query($sql);
+		while ($row = $this->db->sql_fetchrow($result))
+		{
+			$item_ids[] = self::get_reaction_item_id($row['postreact_id']);
+		}
+		$this->db->sql_freeresult($result);
+
+		foreach (array_chunk($item_ids, 500) as $chunk)
+		{
+			$this->notification_manager->delete_notifications(self::NOTIFICATION_TYPE, $chunk);
+		}
+
+		$sql = 'DELETE FROM ' . $this->table_prefix . 'sebo_postreact_table
+			WHERE ' . $this->db->sql_in_set('user_id', $user_ids);
+		$this->db->sql_query($sql);
+	}
 }

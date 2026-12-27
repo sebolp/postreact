@@ -15,6 +15,7 @@ services:
             - '@sebo.postreact.service.reaction_count_cache'
             - '@filesystem'
             - '@sebo.postreact.service.notification_helper'
+            - '@files.upload'
 
     sebo.postreact.controller.ucp:
         class: sebo\postreact\controller\ucp_controller
@@ -136,6 +137,7 @@ services:
         class: sebo\postreact\event\cleanup_listener
         arguments:
             - '@sebo.postreact.service.notification_helper'
+            - '@sebo.postreact.service.reaction_count_cache'
         tags:
             - { name: event.listener }
 

@@ -22,7 +22,7 @@ class fix_role_permissions extends \phpbb\db\migration\migration
 	{
 		return [
 			['permission.permission_set', ['ROLE_USER_FULL', 'u_new_sebo_postreact']],
-			['permission.permission_set', ['ROLE_USER_STANDARD', 'u_new_sebo_postreact']],
+			['if', [['permission.role_exists', ['ROLE_USER_STANDARD']], ['permission.permission_set', ['ROLE_USER_STANDARD', 'u_new_sebo_postreact']]]],
 			['permission.permission_set', ['ROLE_USER_FULL', 'u_new_sebo_postreact_view']],
 			['permission.permission_set', ['ROLE_USER_STANDARD', 'u_new_sebo_postreact_view']],
 		];

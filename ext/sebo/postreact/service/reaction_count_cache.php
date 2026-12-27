@@ -95,57 +95,30 @@ class reaction_count_cache
 			return;
 		}
 
-		// All reactions for the missing topics, one query
 		$sql_array = [
-			'SELECT' => 'topic_id, post_id, icon_id',
-			'FROM'   => [$this->table_prefix . 'sebo_postreact_table' => ''],
-			'WHERE'  => $this->db->sql_in_set('topic_id', $missing),
+			'SELECT' => 'p.topic_id, r.icon_id',
+			'FROM'   => [
+				$this->table_prefix . 'sebo_postreact_table' => 'r',
+				$this->table_prefix . 'posts' => 'p',
+			],
+			'WHERE'  => 'r.post_id = p.post_id
+				AND p.post_visibility = ' . ITEM_APPROVED . '
+				AND ' . $this->db->sql_in_set('p.topic_id', $missing),
 		];
 		$sql = $this->db->sql_build_query('SELECT', $sql_array);
 		$result = $this->db->sql_query($sql);
 
-		$rows_by_topic = [];
-		$post_ids = [];
+		$counts_by_topic = [];
 		while ($row = $this->db->sql_fetchrow($result))
 		{
-			$rows_by_topic[(int) $row['topic_id']][] = $row;
-			$post_ids[(int) $row['post_id']] = true;
+			$topic_id = (int) $row['topic_id'];
+			$icon_id = (int) $row['icon_id'];
+			$counts_by_topic[$topic_id][$icon_id] = isset($counts_by_topic[$topic_id][$icon_id]) ? $counts_by_topic[$topic_id][$icon_id] + 1 : 1;
 		}
 		$this->db->sql_freeresult($result);
 
-		// Existence check for the referenced posts, one query (reactions on
-		// hard-deleted posts must be excluded, same semantics as before)
-		$existing_posts = [];
-		if (!empty($post_ids))
+		foreach ($counts_by_topic as $topic_id => $icon_counts)
 		{
-			$sql_array = [
-				'SELECT' => 'post_id',
-				'FROM'   => [$this->table_prefix . 'posts' => ''],
-				'WHERE'  => $this->db->sql_in_set('post_id', array_keys($post_ids)) . ' AND post_visibility = ' . ITEM_APPROVED,
-			];
-			$sql = $this->db->sql_build_query('SELECT', $sql_array);
-			$result = $this->db->sql_query($sql);
-			while ($row = $this->db->sql_fetchrow($result))
-			{
-				$existing_posts[(int) $row['post_id']] = true;
-			}
-			$this->db->sql_freeresult($result);
-		}
-
-		// Count per icon per topic
-		foreach ($rows_by_topic as $topic_id => $rows)
-		{
-			$icon_counts = [];
-			foreach ($rows as $row)
-			{
-				if (!isset($existing_posts[(int) $row['post_id']]))
-				{
-					continue;
-				}
-				$icon_id = (int) $row['icon_id'];
-				$icon_counts[$icon_id] = isset($icon_counts[$icon_id]) ? $icon_counts[$icon_id] + 1 : 1;
-			}
-
 			$this->topic_counts_cache[$topic_id] = $icon_counts;
 			$this->cache->put($this->topic_counts_cache_key($topic_id), $icon_counts, self::CACHE_TTL);
 		}

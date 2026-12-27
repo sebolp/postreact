@@ -70,7 +70,7 @@ $lang = array_merge($lang, [
 	'SAVING_REQUIRED'		=> 'Ne felejtse el elküldeni az űrlapot a beállítások mentéséhez',
 	/* >2.3 */
 	'ICON_EMOJI'			=> 'Emoji',
-	'HOW_TO'				=> '<strong>Új reakció telepítéséhez (akár animált is!):</strong><br>&#8226; Kattintson a „Hozzászólás-reakció hozzáadása” gombra<br>&#8226; Helyezze a fájlt a következő mappába: <code class="inline">%s</code> <br>&#8226; Adja meg a fájl nevét a kiterjesztéssel együtt: pl. <code class="inline">icon.png</code>, és szükség esetén az elérési utat is, pl. <code class="inline">folder/icon.png</code><br>&#8226; Adjon meg egy emojit a webes push-értesítésekhez és a keresési oldalakhoz (opcionális)<br>&#8226; Engedélyezze a reakciót',
+	'HOW_TO'				=> '<strong>Új reakció telepítéséhez (akár animált is!):</strong><br>&#8226; Kattintson a „Hozzászólás-reakció hozzáadása” gombra<br>',
 	'FREE_EM_EX'            => '<strong>Példa ingyenes emoji-gyűjteményre:</strong> (külső hivatkozás)',
 	'PR_PURGE_REACTION_FOLDER'    => 'Reakciófájlok mappájának ürítése',
 	'PR_PURGE_REACTION_FOLDER_EXPLAIN' => 'Az összes reakció-képfájl törlése a szervermappából. Ez nem törli az adatbázis-hozzászólásoket, ezért az adatbázis ürítése után, de a kiterjesztés eltávolítása előtt használja. Ez a művelet nem vonható vissza!',
@@ -89,4 +89,13 @@ $lang = array_merge($lang, [
 	/* >2.5.1 */
 	'PR_PURGE_CONFIRM_OPERATION' => 'Biztos benne? Ez a művelet nem vonható vissza!',
 	'PR_IF_NOT_PURGE_BEFORE' => 'Ha nem használja a „H.r. Tisztítórendszert”, az adatbázisban lévő adatok nem törlődnek, hogy megelőzze a nem kívánt eltávolítást.',
+	/* >2.6.4 */
+	'PR_UPLOAD_IMAGE'		=> 'Kép feltöltése',
+	'PR_UPLOAD_LOADING'		=> 'Feltöltés folyamatban…',
+	'PR_UPLOAD_DONE'		=> 'A kép sikeresen feltöltve.',
+	'PR_UPLOAD_FAILED'		=> 'A feltöltés nem sikerült.',
+	'HOW_TO_UPLOAD_MANUAL'	=> '&#8226; Helyezd a fájlt a következő mappába: <code class="inline">%s</code><br>&#8226; Add meg a fájl nevét a kiterjesztéssel együtt: pl. <code class="inline">icon.png</code>, és szükség esetén az elérési utat is, pl. <code class="inline">folder/icon.png</code><br>&#8226; Add meg egy emojit a webes push-értesítésekhez és a keresési oldalakhoz (opcionális)<br>&#8226; Engedélyezd a reakciót<br>&#8226; Mentés',
+	'HOW_TO_UPLOAD_AUTO'	=> '&#8226; Kattints a lista alján található alapértelmezett képre (a fájlnév, az elérési út és a méretek automatikusan kitöltődnek)<br>&#8226; Javítsd ki <b>csak</b> a méreteket a kívánt értékekre (<u>ne módosítsd a fájl nevét / elérési útját</u>)<br>&#8226; Adj meg egy leírást / alternatív szöveget tetszés szerint<br>&#8226; Add meg egy emojit a webes push-értesítésekhez és a keresési oldalakhoz (opcionális)<br>&#8226; Engedélyezd a reakciót<br>&#8226; Mentés',
+	'HOW_TO_UPLOAD_AUTO_LABEL'	=> 'Automatikus feltöltés',
+	'HOW_TO_UPLOAD_MANUAL_LABEL'	=> 'Kézi feltöltés',
 ]);

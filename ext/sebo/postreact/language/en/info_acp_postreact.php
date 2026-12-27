@@ -70,7 +70,7 @@ $lang = array_merge($lang, [
 	'SAVING_REQUIRED'		=> 'Remember to submit form to save this config',
 	/* >2.3 */
 	'ICON_EMOJI'			=> 'Emoji',
-	'HOW_TO'				=> '<strong>To install a new reaction (animated too!):</strong><br>&#8226; Click the "Add PostReaction" button<br>&#8226; Add the file to the folder <code class="inline">%s</code> <br>&#8226; Enter the file name including its extension: e.g., <code class="inline">icon.png</code> and path if needed e.g. <code class="inline">folder/icon.png</code><br>&#8226; add an emoji for web-push notification and search pages (optional)<br>&#8226; Enable the reaction',
+	'HOW_TO'				=> '<strong>To install a new reaction (animated too!):</strong><br>&#8226; Click the "Add PostReaction" button<br>',
 	'FREE_EM_EX'            => '<strong>Free emoji collection example:</strong> (external link)',
 	'PR_PURGE_REACTION_FOLDER'    => 'Purge reaction files folder',
 	'PR_PURGE_REACTION_FOLDER_EXPLAIN' => 'Delete all reaction image files from the server folder. This will not delete the database entries, so use it after purging the database, before uninstalling this extension. This action cannot be undone!',
@@ -89,4 +89,13 @@ $lang = array_merge($lang, [
 	/* >2.5.1 */
 	'PR_PURGE_CONFIRM_OPERATION' => 'Are you sure? This action cannot be undone!',
 	'PR_IF_NOT_PURGE_BEFORE' => 'If you don\'t use the "PR Purge System", the data in the database will not be deleted to prevent unwanted uninstallations.',
+	/* >2.6.4 */
+	'PR_UPLOAD_IMAGE'		=> 'Upload image',
+	'PR_UPLOAD_LOADING'		=> 'Uploading…',
+	'PR_UPLOAD_DONE'		=> 'Image uploaded successfully.',
+	'PR_UPLOAD_FAILED'		=> 'Upload failed.',
+	'HOW_TO_UPLOAD_MANUAL'	=> '&#8226; add the file to the folder <code class="inline">%s</code><br>&#8226; Enter the file name including its extension: e.g., <code class="inline">icon.png</code> and path if needed e.g. <code class="inline">folder/icon.png</code><br>&#8226; add an emoji for web-push notification and search pages (optional)<br>&#8226; enable the reaction<br>&#8226; save settings',
+	'HOW_TO_UPLOAD_AUTO'	=> '&#8226; click the newly created default image at the bottom of the list (file name, path, and size are auto-filled)<br>&#8226; change <b>only</b> the size if needed (<u>leave the name and path unchanged</u>)<br>&#8226; add the description / alternative text to be displayed<br>&#8226; add an emoji for web-push notification and search pages (optional)<br>&#8226; enable the reaction<br>&#8226; save settings',
+	'HOW_TO_UPLOAD_AUTO_LABEL'	=> 'Automatic upload',
+	'HOW_TO_UPLOAD_MANUAL_LABEL'	=> 'Manual upload',
 ]);

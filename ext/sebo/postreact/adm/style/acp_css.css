@@ -251,3 +251,150 @@ tbody tr:last-child td.actions .down {
 tbody tr:last-child td.actions .down-disabled {
 	display: inline-block;
 }
+/* Image upload on default reaction icons */
+.pr-upload {
+	position: relative;
+	display: inline-block;
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+}
+.pr-upload-tip {
+	display: none;
+	position: absolute;
+	left: calc(100% + 8px);
+	top: 50%;
+	transform: translateY(-50%);
+	z-index: 10;
+	padding: 6px 12px;
+	border-radius: 12px;
+	background: #bc2a00;
+	color: #fff;
+	font-weight: bold;
+	white-space: nowrap;
+	pointer-events: none;
+}
+.pr-upload-tip svg {
+	width: 16px;
+	height: 16px;
+	margin-right: 5px;
+	vertical-align: middle;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+}
+.pr-upload:hover .pr-upload-tip,
+.pr-upload:focus-visible .pr-upload-tip {
+	display: inline-block;
+}
+.pr-howto-tabs {
+	margin-top: 8px;
+	display: flex;
+	flex-wrap: wrap;
+}
+
+.pr-tab-radio {
+	display: none;
+}
+
+.pr-tab-label {
+	padding: 5px 10px;
+	margin-right: 4px;
+	border: 1px solid #cfd6de;
+	border-bottom: 0;
+	border-radius: 4px 4px 0 0;
+	background: #eef2f6;
+	color: #465362;
+	font-size: 0.9em;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.pr-tab-panel {
+	display: none;
+	order: 3;
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid #cfd6de;
+	border-radius: 0 4px 4px 4px;
+	background: #f9fbfc;
+	line-height: 1.45;
+}
+/* Auto explain method */
+#pr_tab_auto:checked + .pr-tab-label {
+	background: #f9fbfc;
+	color: #1b5e20;
+	border-left: 3px solid #2e7d32;
+	position: relative;
+	top: 1px;
+}
+
+#pr_tab_auto:checked ~ .pr-panel-auto {
+	display: block;
+}
+
+/* Manual explain method */
+#pr_tab_manual:checked + .pr-tab-label {
+	background: #f9fbfc;
+	color: #37474f;
+	border-left: 3px solid #546e7a;
+	position: relative;
+	top: 1px;
+}
+
+#pr_tab_manual:checked ~ .pr-panel-manual {
+	display: block;
+}
+
+/* PayPal image */
+.paypal-pill {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 6px 18px;
+	background-color: #f3f3f3;
+	border: 1px solid #d9d9d9;
+	border-radius: 9999px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+	text-decoration: none;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.paypal-pill:hover {
+	background-color: #ebebeb;
+	border-color: #cfcfcf;
+}
+
+/* Container that stacks both icons in the exact same spot */
+.paypal-pill .beer-icon {
+	position: relative;
+	display: inline-block;
+	width: 32px;
+	height: 32px;
+	flex-shrink: 0;
+}
+
+.paypal-pill .beer-icon img {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 32px;
+	height: 32px;
+	transition: opacity 0.15s ease;
+}
+
+/* Default state: open eyes visible, wink hidden */
+.paypal-pill .beer-wink {
+	opacity: 0;
+}
+
+/* Hover state on the whole pill: swap to wink */
+.paypal-pill:hover .beer-default {
+	opacity: 0;
+}
+
+.paypal-pill:hover .beer-wink {
+	opacity: 1;
+}

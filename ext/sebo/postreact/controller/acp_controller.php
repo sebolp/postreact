@@ -49,6 +49,8 @@ class acp_controller
 	protected $url_reactions_path = 'images/sebo_postreact/reactions/';
 	/** @var notification_helper */
 	protected $notification_helper;
+	/** @var \phpbb\files\upload */
+	protected $files_upload;
 	/**
 	 * Constructor.
 	 *
@@ -71,7 +73,8 @@ class acp_controller
 		icon_manager $icon_manager,
 		reaction_count_cache $reaction_count_cache,
 		\phpbb\filesystem\filesystem $filesystem,
-		notification_helper $notification_helper
+		notification_helper $notification_helper,
+		\phpbb\files\upload $files_upload
 	)
 	{
 		$this->language	= $language;
@@ -87,6 +90,7 @@ class acp_controller
 		$this->reaction_count_cache = $reaction_count_cache;
 		$this->filesystem = $filesystem;
 		$this->notification_helper = $notification_helper;
+		$this->files_upload = $files_upload;
 	}
 
 	/**
@@ -151,6 +155,10 @@ class acp_controller
 		// ##
 		// handle move_up / move_down
 		$action = $this->request->variable('action', '');
+		if ($action === 'upload_icon')
+		{
+			$this->upload_icon();
+		}
 		if ($action === 'move_up' || $action === 'move_down')
 		{
 			// CSRF check
@@ -329,6 +337,7 @@ class acp_controller
 		$total_icons = count($data_ico);
 		foreach ($data_ico as $idx => &$ico)
 		{
+			$ico['U_UPLOAD'] = append_sid($this->u_action, 'action=upload_icon&id=' . $ico['icon_id'] . '&link_hash=' . generate_link_hash('upload_pr'));
 			$ico['S_FIRST_ROW'] = ($idx === 0);
 			$ico['S_LAST_ROW']  = ($idx === $total_icons - 1);
 			$ico['U_MOVE_UP']   = append_sid($this->u_action, 'action=move_up&id=' . $ico['icon_id'] . '&link_hash=' . generate_link_hash('move_pr'));
@@ -460,6 +469,7 @@ class acp_controller
 		$s_errors = !empty($errors);
 
 		$this->template->assign_vars([
+			'PR_DEFAULT_ICON' => $this->url_reactions_path . 'default.svg',
 			'POSTREACT_ADM_PATH' => '../ext/sebo/postreact/adm/style/',
 			'DISPLAY_OPTION_VAL' => (int) $this->config['sebo_postreact_display_position'],
 			'SELF_REACT_VAL' => (int) $this->config['sebo_postreact_self_react'],
@@ -621,6 +631,114 @@ class acp_controller
 				trigger_error($message);
 			}
 		}
+	}
+
+	/**
+	 * Upload an image for a reaction which still uses the default icon.
+	 * Sends a JSON response and terminates the request.
+	 *
+	 * @return void
+	 */
+	private function upload_icon()
+	{
+		$this->language->add_lang('posting');
+
+		if (!$this->request->is_ajax() || !check_link_hash($this->request->variable('link_hash', ''), 'upload_pr'))
+		{
+			$this->send_upload_error($this->language->lang('FORM_INVALID'));
+		}
+
+		$icon_id = $this->request->variable('id', 0);
+
+		$sql = 'SELECT icon_url
+			FROM ' . $this->table_prefix . 'sebo_postreact_icon
+			WHERE icon_id = ' . (int) $icon_id;
+		$result = $this->db->sql_query($sql);
+		$current_url = $this->db->sql_fetchfield('icon_url');
+		$this->db->sql_freeresult($result);
+
+		if ($current_url !== $this->url_reactions_path . 'default.svg')
+		{
+			$this->send_upload_error($this->language->lang('PR_UPLOAD_FAILED'));
+		}
+
+		try
+		{
+			if (!$this->filesystem->exists($this->phpbb_root_path . $this->url_reactions_path))
+			{
+				$this->filesystem->mkdir($this->phpbb_root_path . $this->url_reactions_path, 0755);
+			}
+		}
+		catch (\phpbb\filesystem\exception\filesystem_exception $e)
+		{
+			$this->send_upload_error($this->language->lang('PR_UPLOAD_FAILED'));
+		}
+
+		// SVG is deliberately excluded because it can carry scripts
+		$this->files_upload->set_allowed_extensions(['jpg', 'jpeg', 'png', 'gif', 'webp']);
+		$this->files_upload->set_max_filesize(2 * 1024 * 1024);
+		$this->files_upload->set_disallowed_content(explode('|', $this->config['mime_triggers']));
+
+		$file = $this->files_upload->handle_upload('files.types.form', 'pr_icon');
+
+		if (count($file->error))
+		{
+			$this->send_upload_error(implode(' ', array_filter($file->error)));
+		}
+
+		$file->clean_filename('real');
+
+		// Use a random name if the original one is not accepted by the ACP form or is already taken
+		$filename = $file->get('realname');
+		if (!preg_match('#^[a-z0-9_\-]+\.(jpe?g|png|gif|webp)$#', $filename)
+			|| $this->filesystem->exists($this->phpbb_root_path . $this->url_reactions_path . $filename))
+		{
+			$file->clean_filename('unique_ext', 'pr' . (int) $icon_id . '_');
+		}
+
+		$file->move_file(rtrim($this->url_reactions_path, '/'));
+
+		// Missing dimensions mean that the file is not a real image
+		if (count($file->error) || !$file->get('width') || !$file->get('height'))
+		{
+			$file->remove();
+			$this->send_upload_error(implode(' ', array_filter($file->error)));
+		}
+
+		$filename = $file->get('realname');
+		$sql_ary = [
+			'icon_url'		=> $this->url_reactions_path . $filename,
+			'icon_width'	=> (int) $file->get('width'),
+			'icon_height'	=> (int) $file->get('height'),
+		];
+
+		$sql = 'UPDATE ' . $this->table_prefix . 'sebo_postreact_icon
+			SET ' . $this->db->sql_build_array('UPDATE', $sql_ary) . '
+			WHERE icon_id = ' . (int) $icon_id;
+		$this->db->sql_query($sql);
+
+		$this->icon_manager->reset_cache();
+
+		$json_response = new \phpbb\json_response();
+		$json_response->send(array_merge($sql_ary, [
+			'success'	=> true,
+			'filename'	=> $filename,
+		]));
+	}
+
+	/**
+	 * Send an upload error as JSON and terminate the request.
+	 *
+	 * @param string $message Error message
+	 * @return void
+	 */
+	private function send_upload_error($message)
+	{
+		$json_response = new \phpbb\json_response();
+		$json_response->send([
+			'success'	=> false,
+			'message'	=> ($message !== '') ? $message : $this->language->lang('PR_UPLOAD_FAILED'),
+		]);
 	}
 
 	public function set_page_url($u_action)

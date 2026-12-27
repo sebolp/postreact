@@ -1,0 +1,5 @@
+{% if not definition.SHOW_POST_BUTTONS and not S_IS_BOT and postrow.PERM_W == '1' and postrow.BUTT_POSITION == 'up' %}
+	<ul class="post-buttons">
+		{% include '@sebo_postreact/event/viewtopic_body_post_buttons_after.html' %}
+	</ul>
+{% endif %}

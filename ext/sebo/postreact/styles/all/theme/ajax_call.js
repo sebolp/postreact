@@ -203,7 +203,7 @@ $(document).ready(function() {
 									var html = '<div class="img_post_react_display" data-icon-id="' + safeIconId + '">' +
 											   '<div class="bubble_post_react_display">' + safeCount + '</div>' +
 											   '<a href="#" class="toggle-react-summary" data-post-id="' + safePostId + '">' +
-											   '<img src="' + safeIconUrl + '" alt="' + safeIconAlt + '" width="' + safeIconWidth + '" height="' + safeIconHeight + '">' +
+											   '<img src="' + safeIconUrl + '" alt="' + safeIconAlt + '" width="' + safeIconWidth + '" height="' + safeIconHeight + '" title="' + safeIconAlt + '">' +
 											   '</a>' +
 											   '</div>';
 									container.append(html);
@@ -215,7 +215,7 @@ $(document).ready(function() {
 										newToggleButton.on('click', function(e) {
 											e.preventDefault();
 											let postId = this.getAttribute("data-post-id");
-											document.getElementById("darken").style.display = "block";
+											document.getElementById("postreact_darken").style.display = "block";
 											document.getElementById("phpbb_confirm_" + postId).style.display = "block";
 										});
 									}

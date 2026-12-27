@@ -2,6 +2,7 @@
 
 {% INCLUDECSS '@sebo_postreact/acp_css.css' %}
 {% INCLUDEJS '@sebo_postreact/js/acp_js.js' %}
+{% INCLUDEJS '@sebo_postreact/js/upload_icon.js' %}
 <script src="{{ EMOJI_MART_PICK_JS_LOCAL_PATH }}"></script>
 <script type="module" src="{{ EMOJI_JS_PATH }}"></script>
 
@@ -30,7 +31,15 @@
 			<dt>
 			{{ lang('PR_PP_ME_EXT') }}
 			</dt>
-			<dd><img src="{{ POSTREACT_ADM_PATH }}wink_beer.png" width="32px" height="32px"> <a href="{{ LINK_DONATE }}" target="_blank" rel="noreferrer noopener"><img src="https://www.paypalobjects.com/webstatic/en_US/i/btn/png/silver-pill-paypal-26px.png" alt="{{ lang('PR_PP_ME_EXT_ALT') }}"></a></dd>
+			<dd>
+				<a href="{{ LINK_DONATE }}" class="paypal-pill" target="_blank" rel="noreferrer noopener">
+					<span class="beer-icon">
+						<img src="{{ POSTREACT_ADM_PATH }}pre_wink_beer.png" class="beer-default" alt="" width="32" height="32">
+						<img src="{{ POSTREACT_ADM_PATH }}wink_beer.png" class="beer-wink" alt="" width="32" height="32">
+					</span>
+					<img src="{{ POSTREACT_ADM_PATH }}PayPal.svg" alt="{{ lang('PR_PP_ME_EXT_ALT') }}" width="100" height="32">
+				</a>
+			</dd>
 		</dl>
 	</fieldset>
 
@@ -120,7 +129,21 @@
 				<i class="fa fa-plus-circle fa-lg"></i> {{ lang('ADD_PR') }}</a>
 			</dt>
 			<dd>
-				{{ lang('HOW_TO', PR_FOLDER_PATH) }}
+				{{ lang('HOW_TO') }}
+				<div class="pr-howto-tabs">
+					<input type="radio" name="pr_howto_tab" id="pr_tab_auto" class="pr-tab-radio" checked>
+					<label for="pr_tab_auto" class="pr-tab-label">{{ lang('HOW_TO_UPLOAD_AUTO_LABEL') }}</label>
+
+					<input type="radio" name="pr_howto_tab" id="pr_tab_manual" class="pr-tab-radio">
+					<label for="pr_tab_manual" class="pr-tab-label">{{ lang('HOW_TO_UPLOAD_MANUAL_LABEL') }}</label>
+
+					<div class="pr-tab-panel pr-panel-auto">
+						{{ lang('HOW_TO_UPLOAD_AUTO') }}
+					</div>
+					<div class="pr-tab-panel pr-panel-manual">
+						{{ lang('HOW_TO_UPLOAD_MANUAL', PR_FOLDER_PATH) }}
+					</div>
+				</div>
 				<br>
 				<a href="https://www.iconarchive.com/show/noto-emoji-smileys-icons-by-google.1.html" target="_blank">
 					{{ lang('FREE_IP_EX') }} <i class="fa fa-external-link-square" aria-hidden="true"></i>
@@ -140,6 +163,8 @@
         </dl>
         {% endif %}
 		<dl>
+		<div id="pr-upload-status" role="status" data-loading="{{ lang('PR_UPLOAD_LOADING') }}" data-done="{{ lang('PR_UPLOAD_DONE') }}" data-failed="{{ lang('PR_UPLOAD_FAILED') }}" hidden></div>
+		<input type="file" id="pr-upload-input" accept=".jpg,.jpeg,.png,.gif,.webp" hidden>
 	    <table class="table1 zebra-table pr-table">
 			<thead>
 				<tr>
@@ -157,7 +182,17 @@
 			{% for icon in ICONS %}
 				<tr>
 					<td style="text-align: center;">
+					{% if icon.icon_url == PR_DEFAULT_ICON %}
+						<button type="button" class="pr-upload" data-url="{{ icon.U_UPLOAD }}" data-icon-id="{{ icon.icon_id }}" aria-label="{{ lang('PR_UPLOAD_IMAGE') }}">
+							<img src="../{{ icon.icon_url }}?v={{ 'now'|date('U') }}" title="{{ lang(icon.icon_alt) }}" alt="{{ lang(icon.icon_alt) }}" style="width: 32px; height: 32px;" onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIGZpbGw9IiNmMmYyZjIiIHJ4PSI0Ii8+PHBhdGggZD0iTTEwIDEwTDIyIDIyTTIyIDEwTDEwIDIyIiBzdHJva2U9IiNiYzJhMDAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+';">
+							<span class="pr-upload-tip">
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 17v3h16v-3"/></svg>
+								{{ lang('PR_UPLOAD_IMAGE') }}
+							</span>
+						</button>
+					{% else %}
 						<img src="../{{ icon.icon_url }}?v={{ 'now'|date('U') }}" title="{{ lang(icon.icon_alt) }}" alt="{{ lang(icon.icon_alt) }}" style="max-width: 32px; max-height: 32px;" onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIGZpbGw9IiNmMmYyZjIiIHJ4PSI0Ii8+PHBhdGggZD0iTTEwIDEwTDIyIDIyTTIyIDEwTDEwIDIyIiBzdHJva2U9IiNiYzJhMDAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+';">
+					{% endif %}
 					</td>
 
 					<td>

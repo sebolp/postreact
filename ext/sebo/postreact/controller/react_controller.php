@@ -126,7 +126,7 @@ class react_controller
 				'post_id'		=> $post_id,
 				'reaction_data'	=> $reaction_data,
 				'user_data'		=> [
-					'username'		=> $this->user->data['username'],
+					'username'		=> htmlspecialchars_decode($this->user->data['username'], ENT_COMPAT),
 					'user_colour'	=> $this->user->data['user_colour'],
 				],
 			]);
@@ -186,11 +186,11 @@ class react_controller
 				'icon_url'			=> $icon_data['icon_url'],
 				'icon_width'		=> $icon_data['icon_width'],
 				'icon_height'		=> $icon_data['icon_height'],
-				'icon_alt'	=> $this->get_icon_label($icon_data['icon_alt']),
+				'icon_alt'	=> htmlspecialchars_decode($this->get_icon_label($icon_data['icon_alt']), ENT_COMPAT),
 				'reaction_data'		=> $reaction_data,
 				'reacted_language'	=> $this->language->lang('ALREADY_REACTED'),
 				'user_data'			=> [
-					'username'		=> $this->user->data['username'],
+					'username'		=> htmlspecialchars_decode($this->user->data['username'], ENT_COMPAT),
 					'user_colour'	=> $this->user->data['user_colour'],
 				],
 			]);

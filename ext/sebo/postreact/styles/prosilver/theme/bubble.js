@@ -2,7 +2,7 @@
 
 document.addEventListener("DOMContentLoaded", function () {
     
-    const darken = document.getElementById("darken");
+    const darken = document.getElementById("postreact_darken");
 
     /* 1. OPEN */
     document.querySelectorAll(".toggle-react-summary").forEach(button => {
