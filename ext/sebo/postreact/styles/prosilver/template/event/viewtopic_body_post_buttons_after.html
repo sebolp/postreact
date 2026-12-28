@@ -1,4 +1,5 @@
-{% if (postrow.SELF_REACT == '1') and (postrow.POSTER_ID == user.data.user_id) %}
+{% if postrow.PERM_W == '1' and postrow.BUTT_POSITION == 'up' %}
+{% if postrow.SELF_REACT == '1' and postrow.POSTER_ID == user.data.user_id %}
 	{# no react button #}
 {% else %}
 	<li class="no-responsive">
@@ -56,4 +57,5 @@
 			</div>
 		</div>
 	</li>
+{% endif %}
 {% endif %}
